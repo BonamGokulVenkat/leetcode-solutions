@@ -1,25 +1,16 @@
-from functools import lru_cache
-
 class Solution:
     def minCut(self, s: str) -> int:
-        n = len(s)
-        
-        # Precompute palindrome table: pal[i][j] = s[i..j] is palindrome
-        pal = [[False] * n for _ in range(n)]
-        for i in range(n - 1, -1, -1):
-            for j in range(i, n):
-                if s[i] == s[j] and (j - i <= 2 or pal[i + 1][j - 1]):
-                    pal[i][j] = True
-        
-        @lru_cache(maxsize=None)
-        def dp(i: int) -> int:
-            if pal[i][n - 1]:
-                return 0
-            
-            best = float('inf')
-            for j in range(i, n - 1):
-                if pal[i][j]:
-                    best = min(best, 1 + dp(j + 1))
-            return best
-        
-        return dp(0)
+        n=len(s)
+        pal=[[False]*n for _ in range(n)]
+        dp=[0]*n
+        for i in range(n):
+            dp[i]=i
+            for j in range(i+1):
+                if s[j]==s[i] and (i-j<=2 or pal[j+1][i-1]):
+                    pal[j][i]=True
+                    if j==0:
+                        dp[i]=0
+                    else:
+                        dp[i]=min(dp[i],dp[j-1]+1)
+        return dp[-1]
+    
