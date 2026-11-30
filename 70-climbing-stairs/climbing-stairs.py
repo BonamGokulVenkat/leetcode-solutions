@@ -1,16 +1,12 @@
 class Solution:
     def climbStairs(self, n: int) -> int:
-        cnt=0
-        dp=[-1]*(n+1)
-        def climb(i):
-            if i==n:
-                return 1
-            if i>n:
-                return 0
-            if dp[i]!=-1:
-                return dp[i]
-            left=climb(i+1)
-            right=climb(i+2)
-            dp[i]=left+right
-            return dp[i]
-        return climb(0)
+        if n<2:
+            return n
+        prev1=2
+        prev2=1
+        curr=0
+        for i in range(3,n+1):
+            curr=prev1+prev2
+            prev2=prev1
+            prev1=curr
+        return prev1
