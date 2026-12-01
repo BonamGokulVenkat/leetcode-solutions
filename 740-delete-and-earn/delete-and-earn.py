@@ -2,14 +2,11 @@ class Solution:
     def deleteAndEarn(self, nums: list[int]) -> int:
         if not nums:
             return 0
-        max_val=max(nums)
-        points=[0]*(max_val+1)
-        for v in nums:
-            points[v]+=v
-        prev1=0
-        prev2=0
-        for i in range(len(points)):
-            curr=max(prev1,prev2+points[i])
-            prev2=prev1
-            prev1=curr
-        return prev1
+        max_int=max(nums)
+        points=[0]*(max_int+1)
+        for n in nums:
+            points[n]+=n
+        prev=curr=0
+        for i in range(1,max_int+1):
+            prev,curr=curr,max(curr,points[i]+prev)
+        return curr
