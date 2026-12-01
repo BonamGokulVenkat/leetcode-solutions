@@ -2,8 +2,8 @@ class Solution:
     def findTargetSumWays(self, nums: List[int], target: int) -> int:
         total = sum(nums)
 
-        if abs(target) > total or (total + target) % 2:
-            return 0
+        # if abs(target) > total or (total + target) % 2:
+        #     return 0
         
         dp={}
 
