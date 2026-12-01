@@ -4,15 +4,15 @@ class Solution:
         target=total//2
         n=len(stones)
         @lru_cache(None)
-        def find(idx,target):
+        def find(i,target):
             if target==0:
                 return True
-            if idx<0 or target<0:
+            if target<0 or i==n:
                 return False
-            take=find(idx-1,target-stones[idx])
-            not_take=find(idx-1,target)
-            return take or not_take
+            return find(i+1,target-stones[i]) or find(i+1,target)
         for s in range(target,-1,-1):
-            if find(n-1,s):
+            if find(0,s):
                 return total-2*s
-        return total
+        return 0
+            
+    
