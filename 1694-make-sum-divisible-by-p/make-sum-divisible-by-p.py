@@ -4,14 +4,15 @@ class Solution:
         target=total%p
         if target==0:
             return 0
+        seen=defaultdict(int)
+        seen[0]=-1
+        currSum=0
         n=len(nums)
-        prefix={0:-1}
-        sum1=0
-        min1=n
-        for i,num in enumerate(nums):
-            sum1=(sum1+num)%p
-            rem=(sum1-target)%p
-            if rem in prefix:
-                min1=min(min1,i-prefix[rem])
-            prefix[sum1]=i
-        return min1 if min1<n else -1
+        ans=n
+        for i in range(len(nums)):
+            currSum=(currSum+nums[i])%p
+            rem=(currSum-target)%p
+            if rem in seen:
+                ans=min(ans,i-seen[rem])
+            seen[currSum]=i
+        return ans if ans!=n else -1
