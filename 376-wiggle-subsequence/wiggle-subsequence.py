@@ -8,7 +8,7 @@ class Solution:
         sign=None
         for i in range(1,n):
             if nums[i]-prev_end==0: continue
-            new_sign=True if nums[i]-prev_end>0 else False
+            new_sign=nums[i]-prev_end>0
             prev_end=nums[i]
             if sign!=new_sign:
                 ans+=1
