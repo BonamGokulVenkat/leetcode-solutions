@@ -7,10 +7,10 @@ class Solution:
         curr_end=0
         ans=0
         for i in range(n-1):
-            farthest=max(farthest,nums[i]+i)
-            if i==curr_end:
-                ans+=1
+            farthest=max(farthest,i+nums[i])
+            if i>=curr_end:
                 curr_end=farthest
-                if curr_end>=n-1:
+                ans+=1
+                if curr_end>=n:
                     break
         return ans
