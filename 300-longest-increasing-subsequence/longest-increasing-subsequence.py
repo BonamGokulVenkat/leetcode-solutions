@@ -1,8 +1,16 @@
 class Solution:
     def lengthOfLIS(self, nums: list[int]) -> int:
-        dp=[1]*len(nums)
-        for i in range(len(nums)):
-            for j in range(i):
-                if nums[i]>nums[j]:
-                    dp[i]=max(dp[i],1+dp[j])
-        return max(dp)
+        n = len(nums)
+        if n == 0:
+            return 0
+
+        # dp(i) = length of LIS starting at index i
+        @lru_cache(maxsize=None)
+        def dp(i: int) -> int:
+            best = 1
+            for j in range(i + 1, n):
+                if nums[j] > nums[i]:
+                    best = max(best, 1 + dp(j))
+            return best
+
+        return max(dp(i) for i in range(n))
