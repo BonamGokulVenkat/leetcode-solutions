@@ -3,11 +3,11 @@ class Solution:
         m=len(grid)
         n=len(grid[0])
         dp=[[float("inf")]*n for _ in range(m)]
-        dp[0][0]=grid[0][0]
-        heap=[(grid[0][0],0,0)]
         directions=[
-            (0,1),(1,0),(-1,0),(0,-1)
+            (0,1),(1,0),(0,-1),(-1,0)
         ]
+        heap=[(grid[0][0],0,0)]
+        dp[0][0]=grid[0][0]
         while heap:
             t,r,c=heapq.heappop(heap)
             if r==m-1 and c==n-1:
@@ -23,3 +23,4 @@ class Solution:
                         dp[nr][nc]=new_t
                         heapq.heappush(heap,(new_t,nr,nc))
         return dp[m-1][n-1]
+
