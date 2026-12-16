@@ -1,8 +1,8 @@
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
-        min_left=float("inf")
+        minbrought=float("inf")
         ans=0
-        for i in range(len(prices)):
-            ans=max(ans,prices[i]-min_left)
-            min_left=min(min_left,prices[i])
+        for num in prices:
+            ans=max(ans,num-minbrought)
+            minbrought=min(minbrought,num)
         return ans
