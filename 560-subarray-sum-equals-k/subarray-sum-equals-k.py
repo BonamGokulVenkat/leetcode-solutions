@@ -10,4 +10,3 @@ class Solution:
             ans+=prefix[diff]
             prefix[sum]+=1
         return ans
-        
