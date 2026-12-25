@@ -3,10 +3,10 @@ class Solution:
         prefix=defaultdict(int)
         prefix[0]=1
         sum=0
-        ans=0
+        res=0
         for n in nums:
             sum+=n
             diff=sum-k
-            ans+=prefix[diff]
+            res+=prefix[diff]
             prefix[sum]+=1
-        return ans
+        return res
