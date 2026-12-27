@@ -8,8 +8,6 @@ class Solution:
         while i>=0 and j>=0:
             if s[i]>=g[j]:
                 cnt+=1
-                j-=1
                 i-=1
-            elif s[i]<g[j]:
-                j-=1
+            j-=1
         return cnt
