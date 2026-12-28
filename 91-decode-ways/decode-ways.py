@@ -1,16 +1,17 @@
 class Solution:
     def numDecodings(self, s: str) -> int:
         n=len(s)
-        @lru_cache(None)
+        dp=[-1]*n
         def find(i):
             if i==n:
                 return 1
-            if i>n or s[i]=='0':
+            if s[i]=='0':
                 return 0
-            ans=find(i+1)
-            if i<n-1:
-                two=int(s[i:i+2])
-                if 10<=two<=26:
-                    ans+=find(i+2)
-            return ans
+            if dp[i]!=-1:
+                return dp[i]
+            ways=find(i+1)
+            if i+1<n and '10'<=s[i:i+2]<='26':
+                ways+=find(i+2)
+            dp[i]=ways
+            return ways
         return find(0)
